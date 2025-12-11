@@ -1,0 +1,22 @@
+[package]
+name = "windows-utils"
+version = "0.1.0"
+edition = "2024"
+authors = ["AGMBK"]
+license = "MIT"
+readme = "README.md"
+description = "Windows utilities"
+keywords = ["windows", "util"]
+categories = ["os::windows-apis"]
+
+[features]
+default = ["std"]
+std = ["windows/std"]
+
+console = ["windows/Win32_System_Console"]
+dialog = ["windows/Win32_UI_Controls", "windows/Win32_UI_WindowsAndMessaging"]
+log = ["windows/Win32_System_SystemInformation"]
+io = ["windows/Win32_Security", "windows/Win32_Storage_FileSystem", "windows/Win32_System_Console", "windows/Win32_System_IO", "windows/Win32_System_Pipes"]
+
+[dependencies]
+windows = { version = "0.62.2", default-features = false }
